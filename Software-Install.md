@@ -47,7 +47,8 @@ Device     Boot  Start     End Sectors Size Id Type
 rpi.img1          8192  137215  129024  63M  c W95 FAT32 (LBA)
 rpi.img2        137216 8538111 8400896   4G 83 Linux
 ```
-The filesystem rpi.img2 starts at sector 137216, which equals 512 * 137216 = 70254592 bytes. Use this as the offset, ie. ```mount -v -o offset=70254592 -t ext4 rpi.img /path/to/mount``` which in our case is raspi
+The filesystem rpi.img2 starts at sector 137216, which equals 512 * 137216 = 70254592 bytes. Use this as the offset, ie. ```mount -v -o offset=70254592 -t ext4 rpi.img /path/to/mount``` which in our case is raspi.
+
 1. ```cd /path/to/mnt```
 2. ```sudo vim etc/ld.so.preload```
 3. ```Comment out the one line in it```, save and exit
