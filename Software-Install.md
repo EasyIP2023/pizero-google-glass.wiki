@@ -176,6 +176,12 @@ Use this line of code to emulate the Rasbian image
 Recomend puting this line in a script called config and ```chmod +x config``` to turn it into an excutable
 Folder should look something similar to this
 
+**At this point the folder you are in should look a little like this**
+```
+user@host: raspi-install $ ls
+config  mount_folder  qemu-rpi-kernel  rpi.img
+```
+#TO BE Continued...
 ###Driver Install
 1.**Install WIFI**
 ```
@@ -186,7 +192,7 @@ cd rt....
 sudo make (Change to latest Kernel)
 sudo make install (Change to latest Kernel)
 ```
-#TO BE Continued...
+
 2.**Install Bluetooth**
 ```sudo make install -s -C /lib/modules/4.4.38+/kernel/drivers/bluetooth/btusb.ko```
 
