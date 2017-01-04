@@ -12,7 +12,7 @@ sudo pacman -S sdl qemu qemu-arch-extra
 ```
 **Ubuntu**
 ```
-sudo apt-get install qemu-system-arm
+sudo apt-get install qemu qemu-system-arm
 ```
 ###Clone the Kernel
 ```
