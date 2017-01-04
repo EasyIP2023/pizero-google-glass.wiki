@@ -1,6 +1,6 @@
 # Software Install
 
-So do to budget I didn't have a micro usb to ethernet cord so I had to install the wifi + bluetooth dongle drivers differently
+So do to budget I didn't have a micro usb to ethernet cord so I had to install the wifi + bluetooth dongle drivers differently. Not only that I installed the display drivers on the same image. After research I found that before you flash and image on your sdcard you can actually manipulate that image for you flash it. However I ran into issues as the image it self only allowed a certain amount of memory so I had to allocate 2 more Gigs (Over kill 1G is fine) on it before I started installing the drivers.
 
 ## First Thing's First
 
@@ -25,17 +25,10 @@ cd raspi-install
 ```
 mv 2016-11-25-raspbian-jessie.img rpi.img
 ```
+###Resize Image
+After unzipping, you may want to increase the size of the disk image so it is more useful. 
+```$ fdisk -lu 2015-11-21-raspbian-jessie.img
 
-###Configure
-**steps:**
-
-***Extra***
-```
-mkidr raspi #this will be the mounting directory
-```
-
-1. ```fdisk -l rpi.img``` should get an output that looks similiar to this:
-```
 Disk rpi.img: 4.1 GiB, 4371513344 bytes, 8538112 sectors
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
@@ -47,6 +40,102 @@ Device     Boot  Start     End Sectors Size Id Type
 rpi.img1          8192  137215  129024  63M  c W95 FAT32 (LBA)
 rpi.img2        137216 8538111 8400896   4G 83 Linux
 ```
+The first partition is boot (kernel and binary blobs), the second is the filesystem. So we want to add space to the disk image, then expand that second partition.
+
+Add space to the image (this example adds 2G):
+```dd if=/dev/zero bs=1M count=2048 >> rpi.img```
+
+Make a couple of loopback devices for the whole image and its partitions:
+```losetup -f -P --show 2015-11-21-raspbian-jessie.img```
+
+This should set up /dev/loop0 as the whole image and /dev/loop0p2 as the partition we're expanding
+
+Now /dev/loop0 is the whole partition, /dev/loop0p2 is what we want to expand. In parted, remove the second partition, resize it to be the full size of /dev/loop0:
+
+```$ sudo parted /dev/loop0
+[sudo] password for vince: 
+GNU Parted 3.2
+Using /dev/loop0
+Welcome to GNU Parted! Type 'help' to view a list of commands.
+(parted) print                                                            
+Model: Loopback device (loopback)
+Disk /dev/loop0: 6519MB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start   End     Size    Type     File system  Flags
+ 1      4194kB  70.3MB  66.1MB  primary  fat16        lba
+ 2      70.3MB  4372MB  4301MB  primary  ext4
+
+(parted) rm 2                                                             
+(parted) mkpart primary 70.3 6519
+(parted) print                                                            
+Model: Loopback device (loopback)
+Disk /dev/loop0: 6519MB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start   End     Size    Type     File system  Flags
+ 1      4194kB  70.3MB  66.1MB  primary  fat16        lba
+ 2      70.3MB  6519MB  6449MB  primary               lba
+```
+Now, check and resize the new partition:
+
+```$ e2fsck -f /dev/loop0p2 
+e2fsck 1.43.3 (04-Sep-2016)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/loop0p2: 134289/262944 files (0.1% non-contiguous), 960258/1050112 blocks
+
+$ resize2fs /dev/loop0p2
+resize2fs 1.43.3 (04-Sep-2016)
+Resizing the filesystem on /dev/loop0p2 to 1574400 (4k) blocks.
+The filesystem on /dev/loop0p2 is now 1574400 (4k) blocks long.
+```
+Check that it worked, it should be 2 GB larger!
+```$ parted /dev/loop0
+WARNING: You are not superuser.  Watch out for permissions.
+GNU Parted 3.2
+Using /dev/loop0
+Welcome to GNU Parted! Type 'help' to view a list of commands.
+(parted) print                                                            
+Model: Loopback device (loopback)
+Disk /dev/loop0: 6519MB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+Disk Flags: 
+
+Number  Start   End     Size    Type     File system  Flags
+ 1      4194kB  70.3MB  66.1MB  primary  fat16        lba
+ 2      70.3MB  6519MB  6449MB  primary  ext4
+
+(parted) quit    
+```
+Finally, you can clean up the loopback devices: 
+```$ losetup -d /dev/loop0```
+
+###Mounting the Image
+**steps:**
+
+1. ```fdisk -l rpi.img``` should get an output that looks similiar to this:
+```
+Disk rpi.img: 6.1 GiB, 6518996992 bytes, 12732416 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x617fac42
+
+Device     Boot  Start      End  Sectors Size Id Type
+rpi.img1          8192   137215   129024  63M  c W95 FAT32 (LBA)
+rpi.img2        137216 12732415 12595200   6G 83 Linux
+```
+
 The filesystem rpi.img2 starts at sector 137216, which equals 512 * 137216 = 70254592 bytes. Use this as the offset, ie. ```mount -v -o offset=70254592 -t ext4 rpi.img /path/to/mount``` which in our case is raspi.
 
 1. ```cd /path/to/mnt```
@@ -54,13 +143,36 @@ The filesystem rpi.img2 starts at sector 137216, which equals 512 * 137216 = 702
 3. ```Comment out the one line in it```, save and exit
 4. ```sudo vim etc/fstab```
 5. Comment out entries containing ```/dev/mmcblk```, save and exit
-6. Due to the fact the we can't download things from git while emulating we're going to download the files now
-⋅⋅⋅```sudo git clone https://github.com/lwfinger/rtl8723bu.git``` 
-⋅⋅⋅```sudo wget http://www.edimax.us/download/drivers/EW-7611ULB/EW-7611ULB_Bluetooth_driver.zip```
-7. ```sudo umount --force /path/to/mount/```
-8. ```sudo losetup -d /dev/loop0```
+6. Due to it being faster download the drivers for the usb dongle now
+```sudo git clone https://github.com/lwfinger/rtl8723bu.git
+   sudo wget http://www.edimax.us/download/drivers/EW-7611ULB/EW-7611ULB_Bluetooth_driver.zip
+   sudo unzip EW-7611ULB_Bluetooth_driver.zip
+   sudo mv EEW-7611ULB_Bluetooth_driver/ rtl8723bu/ home/pi/
+   sudo rm EW-7611ULB_Bluetooth_driver.zip
+```
+**Only Do steps 7 and 8 After Driver Install**
+7. ```sudo losetup -d /dev/loop0```
+8. ```sudo umount --force /path/to/mount/```
 
-**Original Version**
+
+###Emulate It
+```qemu-system-arm -kernel ./qemu-rpi-kernel/kernel-qemu-4.4.12-jessie -cpu arm1176 -m 256 -M versatilepb -no-reboot -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda rpi.img```
+
+Recomend puting this line in a script called config and ```chmod +x config``` to turn it into an excutable
+
+###Driver Install
+1.**Install WIFI**
+```sudo apt-get update```
+```                   ```
+```                   ```
+``` cd rt....         ```
+``` sudo make (Change to latest Kernel) ```
+``` sudo make install (Change to latest Kernel)```
+
+#TO BE Continued...
+2.**Install Bluetooth**
+```sudo make install -s -C /lib/modules/4.4.38+/kernel/drivers/bluetooth/btusb.ko```
+
+#Sources
+https://wiki.debian.org/RaspberryPi/qemu-user-static
 https://github.com/dhruvvyas90/qemu-rpi-kernel/wiki/Emulating-Jessie-image-with-4.x.xx-kernel/0068f0c21d942b0f331e18014ff8e22c20cada5c
-
-2. **Emulate It**
