@@ -1,6 +1,6 @@
 ![Universe](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/universe.jpg)
 
-So do to budget I didn't have a micro usb to ethernet cord so I had to install the wifi + bluetooth dongle drivers differently. Not only that I installed the display drivers on the same image. After research I found that before you flash an image on your sd card you can actually manipulate that image before you flash it. However I ran into issues as the image itself only allowed a certain amount of memory. To counter that I had to allocate 2 more Gigs (Over kill 1G is fine) on it before I started installing the drivers.
+So do to budget I wasn't able to buy a few things that I needed. So I had to install the wifi + bluetooth dongle and display drivers in a different way. After research I found that before you flash an image on your sd card/usb you can actually manipulate that image before you flash it. However I ran into issues as the image itself only allowed a certain amount of memory. To counter that I had to allocate 2 more Gigs (Over kill 1G is fine) on it before I started installing the drivers.
 
 ## First Thing's First
 
@@ -28,7 +28,7 @@ mv 2016-11-25-raspbian-jessie.img rpi.img
 ###Resize Image
 After unzipping and moving increase the size of the disk image. 
 ```
-$ fdisk -lu 2015-11-21-raspbian-jessie.img
+$ fdisk -lu rpi.img
 
 Disk rpi.img: 4.1 GiB, 4371513344 bytes, 8538112 sectors
 Units: sectors of 1 * 512 = 512 bytes
@@ -50,7 +50,7 @@ Add space to the image (this example adds 2G):
 
 Make a couple of loopback devices for the whole image and its partitions:
 
-```losetup -f -P --show 2015-11-21-raspbian-jessie.img```
+```losetup -f -P --show rpi.img```
 
 This should set up /dev/loop0 as the whole image and /dev/loop0p2 as the partition we're expanding
 
