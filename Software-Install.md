@@ -1,6 +1,6 @@
 # Software Install
 
-So do to budget I didn't have a micro usb to ethernet cord so I had to install the wifi + bluetooth dongle drivers differently. Not only that I installed the display drivers on the same image. After research I found that before you flash and image on your sdcard you can actually manipulate that image for you flash it. However I ran into issues as the image it self only allowed a certain amount of memory so I had to allocate 2 more Gigs (Over kill 1G is fine) on it before I started installing the drivers.
+So do to budget I didn't have a micro usb to ethernet cord so I had to install the wifi + bluetooth dongle drivers differently. Not only that I installed the display drivers on the same image. After research I found that before you flash an image on your sd card you can actually manipulate that image before you flash it. However I ran into issues as the image itself only allowed a certain amount of memory. To counter that I had to allocate 2 more Gigs (Over kill 1G is fine) on it before I started installing the drivers.
 
 ## First Thing's First
 
@@ -21,7 +21,7 @@ mkdir raspi-install
 mv qemu-rpi-kernel/ raspi-install/
 cd raspi-install
 ```
-**Download latest version of rasbian and mv it to rpi.img**
+**Download latest version of rasbian and mv it to rpi.img and that into folder raspi-install**
 ```
 mv 2016-11-25-raspbian-jessie.img rpi.img
 ```
@@ -40,9 +40,11 @@ Device     Boot  Start     End Sectors Size Id Type
 rpi.img1          8192  137215  129024  63M  c W95 FAT32 (LBA)
 rpi.img2        137216 8538111 8400896   4G 83 Linux
 ```
+
 The first partition is boot (kernel and binary blobs), the second is the filesystem. So we want to add space to the disk image, then expand that second partition.
 
 Add space to the image (this example adds 2G):
+
 ```dd if=/dev/zero bs=1M count=2048 >> rpi.img```
 
 Make a couple of loopback devices for the whole image and its partitions:
@@ -52,7 +54,8 @@ This should set up /dev/loop0 as the whole image and /dev/loop0p2 as the partiti
 
 Now /dev/loop0 is the whole partition, /dev/loop0p2 is what we want to expand. In parted, remove the second partition, resize it to be the full size of /dev/loop0:
 
-```$ sudo parted /dev/loop0
+```
+$ sudo parted /dev/loop0
 [sudo] password for vince: 
 GNU Parted 3.2
 Using /dev/loop0
@@ -81,9 +84,11 @@ Number  Start   End     Size    Type     File system  Flags
  1      4194kB  70.3MB  66.1MB  primary  fat16        lba
  2      70.3MB  6519MB  6449MB  primary               lba
 ```
+
 Now, check and resize the new partition:
 
-```$ e2fsck -f /dev/loop0p2 
+```
+$ e2fsck -f /dev/loop0p2 
 e2fsck 1.43.3 (04-Sep-2016)
 Pass 1: Checking inodes, blocks, and sizes
 Pass 2: Checking directory structure
@@ -97,8 +102,11 @@ resize2fs 1.43.3 (04-Sep-2016)
 Resizing the filesystem on /dev/loop0p2 to 1574400 (4k) blocks.
 The filesystem on /dev/loop0p2 is now 1574400 (4k) blocks long.
 ```
+
 Check that it worked, it should be 2 GB larger!
-```$ parted /dev/loop0
+
+```
+$ parted /dev/loop0
 WARNING: You are not superuser.  Watch out for permissions.
 GNU Parted 3.2
 Using /dev/loop0
@@ -116,7 +124,9 @@ Number  Start   End     Size    Type     File system  Flags
 
 (parted) quit    
 ```
+
 Finally, you can clean up the loopback devices: 
+
 ```$ losetup -d /dev/loop0```
 
 ###Mounting the Image
@@ -144,11 +154,12 @@ The filesystem rpi.img2 starts at sector 137216, which equals 512 * 137216 = 702
 4. ```sudo vim etc/fstab```
 5. Comment out entries containing ```/dev/mmcblk```, save and exit
 6. Due to it being faster download the drivers for the usb dongle now
-```sudo git clone https://github.com/lwfinger/rtl8723bu.git
-   sudo wget http://www.edimax.us/download/drivers/EW-7611ULB/EW-7611ULB_Bluetooth_driver.zip
-   sudo unzip EW-7611ULB_Bluetooth_driver.zip
-   sudo mv EEW-7611ULB_Bluetooth_driver/ rtl8723bu/ home/pi/
-   sudo rm EW-7611ULB_Bluetooth_driver.zip
+```
+sudo git clone https://github.com/lwfinger/rtl8723bu.git
+sudo wget http://www.edimax.us/download/drivers/EW-7611ULB/EW-7611ULB_Bluetooth_driver.zip
+sudo unzip EW-7611ULB_Bluetooth_driver.zip
+sudo mv EEW-7611ULB_Bluetooth_driver/ rtl8723bu/ home/pi/
+sudo rm EW-7611ULB_Bluetooth_driver.zip
 ```
 **Only Do steps 7 and 8 After Driver Install**
 7. ```sudo losetup -d /dev/loop0```
