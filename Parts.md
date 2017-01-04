@@ -8,6 +8,7 @@
 7. [Speaker](https://www.adafruit.com/products/1890) $1.50
 8. [HeadPhone Jack](https://www.adafruit.com/product/1699) $0.95
 9. [Audio Amplifier](https://www.adafruit.com/products/2130) $3.95
+
 ####Recommended
 1. [USB MicroSD Card Reader/Writer](https://www.adafruit.com/products/939) $5.95
 2. [jumper cables](https://www.amazon.com/gp/product/B008MRZSH8/ref=ox_sc_act_title_2?ie=UTF8&psc=1&smid=A367W1YOYLT7LK) $4.60
