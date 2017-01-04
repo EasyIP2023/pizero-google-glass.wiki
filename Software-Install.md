@@ -1,4 +1,5 @@
 # Software Install
+![Universe](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/universe.jpg)
 
 So do to budget I didn't have a micro usb to ethernet cord so I had to install the wifi + bluetooth dongle drivers differently. Not only that I installed the display drivers on the same image. After research I found that before you flash an image on your sd card you can actually manipulate that image before you flash it. However I ran into issues as the image itself only allowed a certain amount of memory. To counter that I had to allocate 2 more Gigs (Over kill 1G is fine) on it before I started installing the drivers.
 
@@ -177,10 +178,8 @@ Recomend puting this line in a script called config and ```chmod +x config``` to
 Folder should look something similar to this
 
 **At this point the folder you are in should look a little like this**
-```
-user@host: raspi-install $ ls
-config  mount_folder  qemu-rpi-kernel  rpi.img
-```
+![folder](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/folder.png)
+
 #TO BE Continued...
 ###Driver Install
 1.**Install WIFI**
