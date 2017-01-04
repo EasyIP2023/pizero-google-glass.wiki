@@ -1,4 +1,4 @@
-#####Project Parts
+####Project Parts
 1. [1.44 inch 18-bit LCD display](https://www.adafruit.com/products/2088) $14.95
 2. [Edimax Wifi/Bluetooth dongle](https://www.amazon.com/dp/B01KVZB3A4/?tag=stackoverfl08-20&th=1) $12.99
 3. [PowerBoost 500 Basic - 5V](https://www.adafruit.com/product/1903) $9.95 **Important** this board does not reacharge lipoly battery look bellow for the correct board to but this it
@@ -8,7 +8,7 @@
 7. [Speaker](https://www.adafruit.com/products/1890) $1.50
 8. [HeadPhone Jack](https://www.adafruit.com/product/1699) $0.95
 9. [Audio Amplifier](https://www.adafruit.com/products/2130) $3.95
-#####Recommended
+####Recommended
 1. [USB MicroSD Card Reader/Writer](https://www.adafruit.com/products/939) $5.95
 2. [jumper cables](https://www.amazon.com/gp/product/B008MRZSH8/ref=ox_sc_act_title_2?ie=UTF8&psc=1&smid=A367W1YOYLT7LK) $4.60
 3. [micro hdmi to hdmi](https://www.adafruit.com/products/2819) $2.95
@@ -22,7 +22,7 @@
 5. Perf Board 
 Got this stuff at local radio shack
 
-**Current Total Cost: ** $108 Includes Tax plus shipping and handeling
+**Current Total Cost:** $108 Includes Tax plus shipping and handeling
 ___________________________________________________________________________________________________________________
 ####Parts still need to buy
 1. Arcylic glue
@@ -33,4 +33,4 @@ ________________________________________________________________________________
 6. [PowerBoost 500 Charger - 5V](https://www.adafruit.com/products/1944) $14.95
 7. Power Switch 0.5A
 
-**Estimated Total cost: ** $150
+**Estimated Total cost:** $150
