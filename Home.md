@@ -1,5 +1,6 @@
-Welcome to the Pizero Google Glass wiki!
+###Welcome to the Pizero Google Glass wiki!
 ![Space](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/nate-hallinan-h-card-15-web01.jpg)
+
 This is my Step By Step Guide on how to install the software and the hardware for our Raspi Zero Google Glass Hack
 * [Parts](https://github.com/EasyIP2023/pizero-google-glass/wiki/Parts)
 * [Hardware](https://github.com/EasyIP2023/pizero-google-glass/wiki/Hardware-Install)
