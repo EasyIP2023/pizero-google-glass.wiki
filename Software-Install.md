@@ -26,8 +26,9 @@ cd raspi-install
 mv 2016-11-25-raspbian-jessie.img rpi.img
 ```
 ###Resize Image
-After unzipping, you may want to increase the size of the disk image so it is more useful. 
-```$ fdisk -lu 2015-11-21-raspbian-jessie.img
+After unzipping and moving increase the size of the disk image. 
+```
+$ fdisk -lu 2015-11-21-raspbian-jessie.img
 
 Disk rpi.img: 4.1 GiB, 4371513344 bytes, 8538112 sectors
 Units: sectors of 1 * 512 = 512 bytes
