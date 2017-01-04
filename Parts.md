@@ -1,4 +1,4 @@
-* Project Parts
+#####Project Parts
 1. [1.44 inch 18-bit LCD display](https://www.adafruit.com/products/2088) $14.95
 2. [Edimax Wifi/Bluetooth dongle](https://www.amazon.com/dp/B01KVZB3A4/?tag=stackoverfl08-20&th=1) $12.99
 3. [PowerBoost 500 Basic - 5V](https://www.adafruit.com/product/1903) $9.95 **Important** this board does not reacharge lipoly battery look bellow for the correct board to but this it
@@ -12,7 +12,7 @@
 1. [USB MicroSD Card Reader/Writer](https://www.adafruit.com/products/939) $5.95
 2. [jumper cables](https://www.amazon.com/gp/product/B008MRZSH8/ref=ox_sc_act_title_2?ie=UTF8&psc=1&smid=A367W1YOYLT7LK) $4.60
 3. [micro hdmi to hdmi](https://www.adafruit.com/products/2819) $2.95
-4. [micro usb to usb]() I didn't but this, but recommend getting it.
+4. [micro usb to usb](https://www.adafruit.com/products/2910) $2.95x2 **Note** I made the mistake of not buying
 
 * Parts for Low pass Filter
 1. 10uF elctrolytic capacitor
@@ -24,7 +24,7 @@ Got this stuff at local radio shack
 
 **Current Total Cost: ** $108 Includes Tax plus shipping and handeling
 ___________________________________________________________________________________________________________________
-* Parts still need to buy
+####Parts still need to buy
 1. Arcylic glue
 2. Glue
 3. mirror
