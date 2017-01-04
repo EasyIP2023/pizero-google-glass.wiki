@@ -14,7 +14,7 @@
 3. [micro hdmi to hdmi](https://www.adafruit.com/products/2819) $2.95
 4. [micro usb to usb](https://www.adafruit.com/products/2910) $2.95x2 **Note** I made the mistake of not buying
 
-* Parts for Low pass Filter
+####Parts for Low pass Filter
 1. 10uF elctrolytic capacitor
 2. 0.033uf or 0.01uf ceramic capacitor
 3. 150 ohm resistor
@@ -32,4 +32,5 @@ ________________________________________________________________________________
 5. create 3D printed Parts
 6. [PowerBoost 500 Charger - 5V](https://www.adafruit.com/products/1944) $14.95
 7. Power Switch 0.5A
+
 **Estimated Total cost: ** $150
