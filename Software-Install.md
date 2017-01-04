@@ -49,6 +49,7 @@ Add space to the image (this example adds 2G):
 ```dd if=/dev/zero bs=1M count=2048 >> rpi.img```
 
 Make a couple of loopback devices for the whole image and its partitions:
+
 ```losetup -f -P --show 2015-11-21-raspbian-jessie.img```
 
 This should set up /dev/loop0 as the whole image and /dev/loop0p2 as the partition we're expanding
@@ -163,28 +164,43 @@ sudo mv EEW-7611ULB_Bluetooth_driver/ rtl8723bu/ home/pi/
 sudo rm EW-7611ULB_Bluetooth_driver.zip
 ```
 **Only Do steps 7 and 8 After Driver Install**
+
 7. ```sudo losetup -d /dev/loop0```
 8. ```sudo umount --force /path/to/mount/```
 
 
 ###Emulate It
+Use this line of code to emulate the Rasbian image
 ```qemu-system-arm -kernel ./qemu-rpi-kernel/kernel-qemu-4.4.12-jessie -cpu arm1176 -m 256 -M versatilepb -no-reboot -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda rpi.img```
 
 Recomend puting this line in a script called config and ```chmod +x config``` to turn it into an excutable
+Folder should look something similar to this
 
 ###Driver Install
 1.**Install WIFI**
-```sudo apt-get update```
-```                   ```
-```                   ```
-``` cd rt....         ```
-``` sudo make (Change to latest Kernel) ```
-``` sudo make install (Change to latest Kernel)```
-
+```
+sudo apt-get update
+stuff           
+stuff        
+cd rt....         
+sudo make (Change to latest Kernel)
+sudo make install (Change to latest Kernel)
+```
 #TO BE Continued...
 2.**Install Bluetooth**
 ```sudo make install -s -C /lib/modules/4.4.38+/kernel/drivers/bluetooth/btusb.ko```
 
-#Sources
+#Source List
 https://wiki.debian.org/RaspberryPi/qemu-user-static
+
 https://github.com/dhruvvyas90/qemu-rpi-kernel/wiki/Emulating-Jessie-image-with-4.x.xx-kernel/0068f0c21d942b0f331e18014ff8e22c20cada5c
+
+https://edimax.freshdesk.com/support/solutions/articles/14000047172-how-to-install-ew-7611ulb-adapter-on-raspberry-pi
+
+https://git.kernel.org/cgit/linux/kernel/git/gregkh/staging.git/tree/drivers/staging/fbtft/fb_st7735r.c?h=staging-testing
+
+https://github.com/notro/fbtft/wiki/How-it-works
+
+https://raspberrypi.stackexchange.com/questions/38009/cannot-emulate-raspberry-pi-using-qemu-kernel-panic
+
+http://lxr.free-electrons.com/ident?i=register_framebuffer
