@@ -1,4 +1,3 @@
-# Software Install
 ![Universe](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/universe.jpg)
 
 So do to budget I didn't have a micro usb to ethernet cord so I had to install the wifi + bluetooth dongle drivers differently. Not only that I installed the display drivers on the same image. After research I found that before you flash an image on your sd card you can actually manipulate that image before you flash it. However I ran into issues as the image itself only allowed a certain amount of memory. To counter that I had to allocate 2 more Gigs (Over kill 1G is fine) on it before I started installing the drivers.
