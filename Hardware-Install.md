@@ -1,1 +1,20 @@
-#Hardware Install
+First I want to say i'm still relatively new to the world of electornics and when I took pictures of this project I took it on my phone because I wasn't sure if I'd make a tutorial. When I first took up this project I new from the start that it was **experimental**. And I did it in different increments to bare with me.
+
+####Create A Low Pass Filter
+Audio output via GPIO is actually super simple. I will tell you the software part of it in the [software](https://github.com/EasyIP2023/pizero-google-glass/wiki/Software-Install) section of the guide. Becuase it’s not a good idea to feed the signal directly to the amplifier. We're going to run it through a low-pass filter first. 
+
+* [Game Boy Zero Guide](http://sudomod.com/game-boy-zero-guide-part-5/)
+* [adafruit guide](https://learn.adafruit.com/adding-basic-audio-ouput-to-raspberry-pi-zero?view=all)
+
+For this you’ll need two resistors, and two capacitors:
+* 10uF electrolytic capacitor
+* 33nF or 10nf ceramic capacitor 
+* 150 Ohm resistor
+* 270 Ohm resistor
+
+**Simple Schema:**
+![Audio](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass03.png)
+
+Here's my implementation.
+![Low Pass Top](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass01.jpg)
+![Low Pass Bot](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass02.jpg)
