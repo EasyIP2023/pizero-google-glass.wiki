@@ -74,4 +74,12 @@ Layout for the screen
 ![screen_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/screen_02.jpg)
 
 ###Power
- 
+Like I said in the parts section of this repo wiki, I bought the wrong power boost board. This board works fine, but doesn't recharge the lipoly battery. If you solder wires into these pins doesn't matter what adafruit power boost board you buy it'll do the same thing. To turn the device on and off you'll need to connected the **gnd** and **en** (enabler) pins to a power switch. Get one that's 0.5A. Connect positive and ground pins in front to the power of ground rails. Plug in the Battery!!!
+
+![power_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/power_01.jpg)
+
+I desoldered my power boost board becuase I need to replace it with one that'll charge the lipoly battery, but it'll work just fine :)...
+
+##Test Screen
+WORKS!!!!
+![Screen](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/finished.jpg)
