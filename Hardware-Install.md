@@ -1,5 +1,11 @@
 First I want to say i'm still relatively new to the world of electornics and when I took pictures of this project I took it on my phone because I wasn't sure if I'd make a tutorial. When I first took up this project I new from the start that it was **experimental**. And I did it in different increments so bare with me.
 
+###Networking
+This is probably the quickest and easiest part as we will be using a pi zero hack known as the [piggy back wifi hack](https://hackaday.com/2015/11/28/first-raspberry-pi-zero-hack-piggy-back-wifi/). It's a hack that'll allow our pi zero to have internet connectivity portably. I created two rails so that I could distribute power throughout the device. Should look something like this:
+
+![wifi_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/wifi_01.jpg)
+![wifi_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/wifi_02.jpg)
+
 ###Audio
 Audio output via GPIO is actually fairly easy. I will tell you the software part of it in the [software](https://github.com/EasyIP2023/pizero-google-glass/wiki/Software-Install) section of the guide. Becuase it’s not a good idea to feed the signal directly to the amplifier. We're going to run it through a low-pass filter first. 
 
@@ -28,9 +34,18 @@ Now take your audio amplifier board and solder it as so:
 
 Take your speaker and head phone jack and solder it as so. Bottom right is ground, left positive, and top is positive.
 
-![audio_03](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_03.jpg)
 ![audio_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_02.jpg)
+![audio_03](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_03.jpg)
 
 After completing this step highly recommend testing out the to see if everything is working fine. This is not my implementation, but here's a good version to show you how to due it. Also taken from the Game Boy Zero guide posted by sudomod link to that is at the top of the page.
 
 ![test_audio](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/test_audio02.jpg)
+
+Now time to connect it to the pi. Solder wires to **GPIO #18 (PWMO)** and **Ground**. GPIO #18 is pin 12 or the 6th pin down on the right side according to this [pinout](https://pinout.xyz/#) and Ground is the 3rd pin down on the right side. Solder wire for GPIO #18 into the input pin of the low pass filter and ground to ground. Then take the input postive wire that's already on the audio amplifier board and solder it into the output of the low pass filter. Take the input negative wire and solder it to ground. As so:
+
+![lowpass_04](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass04.jpg)
+
+**TEST**
+Be sure before pluging in your Rasbian image that you add this line ```dtoverlay=pwm-2chan,pin=18,func=2,pin2=13,func2=4``` to this ```/boot/config.txt``` file. This enables GPIO #18. 
+
+![test_audio_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/test_audio.jpg) 
