@@ -7,6 +7,7 @@ First I want to say i'm still relatively new to the world of electornics and whe
 ###Networking
 This is probably the quickest and easiest part as we will be using a pi zero hack known as the [piggy back wifi hack](https://hackaday.com/2015/11/28/first-raspberry-pi-zero-hack-piggy-back-wifi/). It's a hack that'll allow our pi zero to have internet plus bluetooth connectivity. I created two rails so that I could distribute power throughout the device. Grab the usb+bluetooth dongle and solder as so. It should look something like this:
 
+![piggy_back_wifi](https://hackadaycom.files.wordpress.com/2015/11/raspi_edimax_hack_2-1.jpg?w=800)
 ![wifi_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/wifi_01.jpg)
 ![wifi_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/wifi_02.jpg)
 
@@ -58,10 +59,19 @@ Be sure before pluging in your Rasbian image that you add this line ```dtoverlay
 
 ###Screen
 Layout for the screen
-|  RasPi P1 header  | [Adafruit 1.44" TFT](https://learn.adafruit.com/adafruit-1-44-color-tft-with-micro-sd-socket/wiring-and-test) |
-|---|---|
-| 5V Power  |   |
-|   |   |
-|   |   |
+
+|  RasPi Header  | Adafruit 1.44" tft |
+| -------------- |:------------------:|
+|      5v        |        vin         |
+|     Gnd        |        Gnd         |
+| GPIO 11 (SCLK) |        SCK         |
+| GPIO 10 (MOSI) |        MOSI        |
+| GPIO 8 (CE0) * |      TFT_CS        |
+|   GPIO 25 **   |       RESET        |
+|   GPIO 24 **   |       D/C          |
+
+![screen_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/screen_01.jpg)
+![screen_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/screen_02.jpg)
+
 ###Power
  
