@@ -26,6 +26,11 @@ Now take your audio amplifier board and solder it as so:
 
 ![audio_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_01.jpg)
 
-Take your head phone jack and solder it as so. Bottom right is ground, left positive, and top is positive.
+Take your speaker and head phone jack and solder it as so. Bottom right is ground, left positive, and top is positive.
 
+![audio_03](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_03.jpg)
 ![audio_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_02.jpg)
+
+After completing this step highly recommend testing out the to see if everything is working fine. This is not my implementation, but here's a good version to show you how to due it. Also taken from the Game Boy Zero guide posted by sudomod link to that is at the top of the page.
+
+![test_audio](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/test_audio02.jpg)
