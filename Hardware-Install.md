@@ -1,6 +1,6 @@
-First I want to say i'm still relatively new to the world of electornics and when I took pictures of this project I took it on my phone because I wasn't sure if I'd make a tutorial. When I first took up this project I new from the start that it was **experimental**. And I did it in different increments to bare with me.
+First I want to say i'm still relatively new to the world of electornics and when I took pictures of this project I took it on my phone because I wasn't sure if I'd make a tutorial. When I first took up this project I new from the start that it was **experimental**. And I did it in different increments so bare with me.
 
-####Create A Low Pass Filter
+###Audio
 Audio output via GPIO is actually fairly easy. I will tell you the software part of it in the [software](https://github.com/EasyIP2023/pizero-google-glass/wiki/Software-Install) section of the guide. Becuase it’s not a good idea to feed the signal directly to the amplifier. We're going to run it through a low-pass filter first. 
 
 * [Game Boy Zero Guide](http://sudomod.com/game-boy-zero-guide-part-5/)
@@ -13,7 +13,7 @@ For this you’ll need two resistors, and two capacitors:
 * 270 Ohm resistor
 * Perf Board
 
-**Simple Schema:**
+**Simple Low Pass Filter:**
 
 ![Audio](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass03.png)
 
@@ -21,3 +21,6 @@ For those doing mono sound like me for the headphone jack/speaker, you only need
 
 ![Low Pass Top](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass01.jpg)
 ![Low Pass Bot](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass02.jpg)
+
+Now take your audio amplifier board and solder it as so:
+![audio_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_01.jpg)
