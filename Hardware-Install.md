@@ -23,4 +23,9 @@ For those doing mono sound like me for the headphone jack/speaker, you only need
 ![Low Pass Bot](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/low_pass02.jpg)
 
 Now take your audio amplifier board and solder it as so:
+
 ![audio_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_01.jpg)
+
+Take your head phone jack and solder it as so. Bottom right is ground, left positive, and top is positive.
+
+![audio_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_02.jpg)
