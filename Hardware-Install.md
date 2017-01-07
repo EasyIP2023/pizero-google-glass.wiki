@@ -1,10 +1,12 @@
 First I want to say i'm still relatively new to the world of electornics and when I took pictures of this project I took it on my phone because I wasn't sure if I'd make a tutorial. When I first took up this project I new from the start that it was **experimental**. And I did it in different increments so bare with me.
 
 ###Networking
-This is probably the quickest and easiest part as we will be using a pi zero hack known as the [piggy back wifi hack](https://hackaday.com/2015/11/28/first-raspberry-pi-zero-hack-piggy-back-wifi/). It's a hack that'll allow our pi zero to have internet connectivity portably. I created two rails so that I could distribute power throughout the device. Should look something like this:
+This is probably the quickest and easiest part as we will be using a pi zero hack known as the [piggy back wifi hack](https://hackaday.com/2015/11/28/first-raspberry-pi-zero-hack-piggy-back-wifi/). It's a hack that'll allow our pi zero to have internet plus bluetooth connectivity. I created two rails so that I could distribute power throughout the device. Grab the usb+bluetooth dongle and solder as so. It should look something like this:
 
 ![wifi_01](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/wifi_01.jpg)
 ![wifi_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/wifi_02.jpg)
+
+**The installation of the drivers is handled in the software portion of this guide** [Edimax EW-7611ULB](https://edimax.freshdesk.com/support/solutions/articles/14000047172-how-to-install-ew-7611ulb-adapter-on-raspberry-pi)
 
 ###Audio
 Audio output via GPIO is actually fairly easy. I will tell you the software part of it in the [software](https://github.com/EasyIP2023/pizero-google-glass/wiki/Software-Install) section of the guide. Becuase it’s not a good idea to feed the signal directly to the amplifier. We're going to run it through a low-pass filter first. 
