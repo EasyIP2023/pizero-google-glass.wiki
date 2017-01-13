@@ -209,6 +209,7 @@ Currently being developed :), still need to learn more about making loadable ker
 ###Flashing Image
 
 **Mac/Linux**
+
 ```sudo dd bs=4M if=rpi.img of=/dev/sdX```
 
 **Windows**
