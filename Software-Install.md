@@ -179,20 +179,31 @@ Folder should look something similar to this
 **At this point the folder you are in should look a little like this**
 ![folder](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/folder.png)
 
-#TO BE Continued...
 ###Driver Install
 1.**Install WIFI**
 ```
 sudo apt-get update
-stuff           
-stuff        
-cd rt....         
-sudo make (Change to latest Kernel)
-sudo make install (Change to latest Kernel)
+sudo apt-get upgrade
+sudo reboot
+
+#After Rebooting the rpi.img everything should be up to date
+sudo apt-get install raspberrypi-kernel-headers
+cd rtl8723bu
+make
+sudo make install
 ```
 
 2.**Install Bluetooth**
-```sudo make install -s -C /lib/modules/4.4.38+/kernel/drivers/bluetooth/btusb.ko```
+```
+cd EW-7611ULB_Bluetooth_driver/
+cd Linux_BT_USB_v3.1_20150526_8723BU_BTCOEX_20150119-5844_Edimax/
+sudo make install -s
+
+sudo poweroff
+```
+
+3.**Install Display Drivers**
+Currently being developed :), still need to learn more about making loadable kernel modules.
 
 #Source List
 https://wiki.debian.org/RaspberryPi/qemu-user-static
