@@ -203,7 +203,21 @@ sudo poweroff
 ```
 
 3.**Install Display Drivers**
+
 Currently being developed :), still need to learn more about making loadable kernel modules.
+
+###Flashing Image
+
+**Mac/Linux**
+```sudo dd bs=4M if=rpi.img of=/dev/sdX```
+
+**Windows**
+
+Just download win32diskimager
+
+###Audio
+
+After puting the .img on the usb/micro drive plug it into your computer and add this line ```dtoverlay=pwm-2chan,pin=18,func=2,pin2=13,func2=4``` to the ```/boot/config.txt```. This will allow you to have audio on your device.
 
 #Source List
 https://wiki.debian.org/RaspberryPi/qemu-user-static
