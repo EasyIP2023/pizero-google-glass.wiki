@@ -44,7 +44,7 @@ Take your speaker and head phone jack and solder it as so. Bottom right is groun
 ![audio_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_02.jpg)
 ![audio_03](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/audio_03.jpg)
 
-After completing this step highly recommend testing out the to see if everything is working fine. This is not my implementation, but here's a good version to show you how to due it. Also taken from the Game Boy Zero guide posted by sudomod link to that is at the top of the page.
+After completing this step highly recommend testing out, to see if everything is working fine. This is not my implementation, but here's a good version to show you how to due it. Also taken from the Game Boy Zero guide posted by sudomod, link to that is at the top of the page.
 
 ![test_audio](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/test_audio02.jpg)
 
