@@ -4,7 +4,7 @@ First I want to say i'm still relatively new to the world of electornics and whe
 
 ![pins](http://elinux.org/images/8/80/Pi-GPIO-header-26-sm.png)
 
-###Networking
+##Networking
 
 This is probably the quickest and easiest part as we will be using a pi zero hack known as the [piggy back wifi hack](https://hackaday.com/2015/11/28/first-raspberry-pi-zero-hack-piggy-back-wifi/). It's a hack that'll allow our pi zero to have internet plus bluetooth connectivity. I created two rails so that I could distribute power throughout the device. Grab the usb+bluetooth dongle and solder as so. It should look something like this:
 
@@ -14,7 +14,7 @@ This is probably the quickest and easiest part as we will be using a pi zero hac
 
 **The driver installation is handled in the software portion of this guide** [Edimax EW-7611ULB](https://edimax.freshdesk.com/support/solutions/articles/14000047172-how-to-install-ew-7611ulb-adapter-on-raspberry-pi)
 
-###Audio
+##Audio
 
 Audio output via GPIO is actually fairly easy. I will tell you the software part of it in the [software](https://github.com/EasyIP2023/pizero-google-glass/wiki/Software-Install) section of the guide. Becuase it’s not a good idea to feed the signal directly to the amplifier. We're going to run it through a low-pass filter first. 
 
@@ -60,7 +60,7 @@ Be sure before pluging in your Rasbian image that you add this line ```dtoverlay
 
 ![test_audio_02](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/hardware/test_audio.jpg)
 
-###Screen
+##Screen
 
 Layout for the screen
 
