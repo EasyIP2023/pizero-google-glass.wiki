@@ -1,6 +1,6 @@
 First I want to say i'm still relatively new to the world of electornics and when I took pictures of this project I took it on my phone because I wasn't sure if I'd make a tutorial. When I first took up this project I new from the start that it was **experimental** and in making this tutorial I did it in different increments so bare with me.
 
-**Raspi Header Pinout***
+**Raspi Header Pinout**
 
 ![pins](http://elinux.org/images/8/80/Pi-GPIO-header-26-sm.png)
 
