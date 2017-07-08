@@ -4,7 +4,7 @@ So do to budget I wasn't able to buy a few things that I needed. So I had to ins
 
 ## First Thing's First
 
-###Install QEMU
+### Install QEMU
 
 **Arch**
 ```
@@ -14,7 +14,7 @@ sudo pacman -S sdl qemu qemu-arch-extra
 ```
 sudo apt-get install qemu qemu-system-arm
 ```
-###Clone the Kernel
+### Clone the Kernel
 ```
 git clone https://github.com/dhruvvyas90/qemu-rpi-kernel.git
 mkdir raspi-install
@@ -25,7 +25,7 @@ cd raspi-install
 ```
 mv 2016-11-25-raspbian-jessie.img rpi.img
 ```
-###Resize Image
+### Resize Image
 After unzipping and moving increase the size of the disk image. 
 ```
 $ fdisk -lu rpi.img
@@ -131,7 +131,7 @@ Finally, you can clean up the loopback devices:
 
 ```$ losetup -d /dev/loop0```
 
-###Mounting the Image
+### Mounting the Image
 **steps:**
 
 1. ```fdisk -l rpi.img``` should get an output that looks similiar to this:
@@ -169,7 +169,7 @@ sudo rm EW-7611ULB_Bluetooth_driver.zip
 8. ```sudo umount --force /path/to/mount/```
 
 
-###Emulate It
+### Emulate It
 Use this line of code to emulate the Rasbian image
 ```qemu-system-arm -kernel ./qemu-rpi-kernel/kernel-qemu-4.4.12-jessie -cpu arm1176 -m 256 -M versatilepb -no-reboot -serial stdio -append "root=/dev/sda2 panic=1 rootfstype=ext4 rw" -hda rpi.img```
 
@@ -179,7 +179,7 @@ Folder should look something similar to this
 **At this point the folder you are in should look a little like this**
 ![folder](https://github.com/EasyIP2023/pizero-google-glass/blob/master/pics/folder.png)
 
-###Driver Install
+### Driver Install
 1.**Install WIFI**
 ```
 sudo apt-get update
@@ -206,7 +206,7 @@ sudo poweroff
 
 Currently being developed :), still need to learn more about making loadable kernel modules.
 
-###Flashing Image
+### Flashing Image
 
 **Mac/Linux**
 
@@ -216,11 +216,11 @@ Currently being developed :), still need to learn more about making loadable ker
 
 Just download win32diskimager
 
-###Audio
+### Audio
 
 After puting the .img on the usb/micro drive plug it into your computer and add this line ```dtoverlay=pwm-2chan,pin=18,func=2,pin2=13,func2=4``` to the ```/boot/config.txt```. This will allow you to have audio on your device.
 
-#Source List
+# Source List
 https://wiki.debian.org/RaspberryPi/qemu-user-static
 
 https://github.com/dhruvvyas90/qemu-rpi-kernel/wiki/Emulating-Jessie-image-with-4.x.xx-kernel/0068f0c21d942b0f331e18014ff8e22c20cada5c
